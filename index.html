@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>繡球麵店｜吃菜配麵・順應節氣的週末風景｜台中米其林必比登推介</title>
+  <meta name="description" content="台中西區中興街老宅裡的江浙・川味私房麵食館，連續入選米其林指南必比登推介。一週僅營業週五至週日三天，僅收現金。" />
+
+  <!-- 載入 Google Fonts: 思源宋體 (Noto Serif TC) 與 思源黑體 (Noto Sans TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind 自訂主題設定 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'curtain-green': '#1E352F',   /* 騎樓布簾深墨綠 */
+            'curtain-dark': '#142420',    /* 深墨綠暗部 */
+            'paper-bg': '#F8F5EE',        /* 宣紙溫潤米白 */
+            'paper-card': '#FCFBF7',      /* 卡片宣紙亮白 */
+            'paper-border': '#E4DDD0',    /* 宣紙細紋邊框 */
+            'wood-brown': '#8C5A3C',      /* 老宅木質暖棕 */
+            'wood-light': '#B5896B',      /* 淺木色 */
+            'seal-red': '#B83B2B',        /* 典雅赤陶紅印章 */
+            'ink-charcoal': '#2A2A2A',    /* 深炭灰主文字 */
+            'ink-muted': '#5C5852',       /* 淡墨輔助文字 */
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          backgroundImage: {
+            'window-lattice': `radial-gradient(#8C5A3C 0.75px, transparent 0.75px), radial-gradient(#8C5A3C 0.75px, #F8F5EE 0.75px)`,
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 全域基礎樣式與宣紙質感紋理 */
+    body {
+      background-color: #F8F5EE;
+      color: #2A2A2A;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+      /* 細膩宣紙噪點疊加 */
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.032'/%3E%3C/svg%3E");
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 直排書法標題支援 (桌面版啟用) */
+    @media (min-width: 768px) {
+      .writing-vertical {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+      }
+    }
+
+    /* 中式印章質感 */
+    .seal-stamp {
+      border: 2px solid #B83B2B;
+      color: #B83B2B;
+      box-shadow: inset 0 0 0 1px rgba(184, 59, 43, 0.25);
+      position: relative;
+    }
+
+    /* 老宅海棠花窗幾何底紋 */
+    .lattice-pattern {
+      background-image:
+        linear-gradient(to right, rgba(140, 90, 60, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(140, 90, 60, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* 自訂捲軸美學 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F5EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4B8A5;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8C5A3C;
+    }
+
+    /* 柔和浮動動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-curtain-green selection:text-paper-bg">
+
+  <!-- ==================== 1. 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-40 bg-paper-bg/95 backdrop-blur-md border-b border-paper-border transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- 品牌印章 Logo -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-md bg-seal-red text-paper-bg flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- 原創篆刻風格「繡球」印章 SVG -->
+            <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="3" width="42" height="42" rx="4" stroke="#FCFBF7" stroke-width="2" stroke-dasharray="38 3 40 2"/>
+              <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FCFBF7" font-family="'Noto Serif TC', serif" font-weight="900" font-size="16" letter-spacing="1">繡球</text>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif-tc text-xl sm:text-2xl font-bold tracking-widest text-curtain-green">繡球麵店</span>
+              <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-seal-red/10 text-seal-red font-medium border border-seal-red/20">米其林必比登推介</span>
+            </div>
+            <p class="text-[11px] text-ink-muted tracking-wider">台中西區・江浙川味私房麵食</p>
+          </div>
+        </a>
+
+        <!-- 桌面版錨點導覽 -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-charcoal">
+          <a href="#story" class="hover:text-seal-red transition-colors py-1">品牌故事</a>
+          <a href="#menu" class="hover:text-seal-red transition-colors py-1">節氣菜單</a>
+          <a href="#steps" class="hover:text-seal-red transition-colors py-1">點餐流程</a>
+          <a href="#info" class="hover:text-seal-red transition-colors py-1">營業資訊</a>
+        </nav>
+
+        <!-- 右側即時營業狀態與試算快捷 -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- 即時營業狀態徽章 (由 JS 動態更新) -->
+          <div id="live-status-badge" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium border bg-paper-card border-paper-border text-ink-charcoal shadow-xs cursor-pointer" onclick="document.getElementById('info').scrollIntoView({behavior:'smooth'})" title="點擊查看完整營業時間">
+            <span id="live-status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span id="live-status-text" class="truncate max-w-[130px] sm:max-w-none">讀取營業狀態...</span>
+          </div>
+
+          <!-- 手機版漢堡選單按鈕 -->
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-curtain-green hover:bg-curtain-green/10 focus:outline-none" aria-label="開啟導覽選單">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手機版下拉導覽列 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-paper-card border-b border-paper-border px-4 pt-2 pb-4 space-y-2 shadow-md">
+      <a href="#story" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-ink-charcoal hover:bg-paper-bg">品牌故事</a>
+      <a href="#menu" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-ink-charcoal hover:bg-paper-bg">節氣菜單與試算</a>
+      <a href="#steps" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-ink-charcoal hover:bg-paper-bg">現場點餐四步驟</a>
+      <a href="#info" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-ink-charcoal hover:bg-paper-bg">交通與營業資訊</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO 主視覺區 ==================== -->
+  <section class="relative overflow-hidden lattice-pattern border-b border-paper-border">
+    <!-- 背景裝飾：傳統老宅海棠花窗格柵 SVG -->
+    <div class="absolute inset-0 pointer-events-none opacity-15 flex justify-between items-center px-4">
+      <svg class="w-64 h-64 sm:w-96 sm:h-96 text-wood-brown -ml-20" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="65" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <path d="M100 10 V190 M10 100 H190 M36 36 L164 164 M164 36 L36 164" stroke="currentColor" stroke-width="1"/>
+        <rect x="55" y="55" width="90" height="90" rx="16" stroke="currentColor" stroke-width="1.5" transform="rotate(45 100 100)"/>
+      </svg>
+      <svg class="hidden lg:block w-80 h-80 text-curtain-green -mr-16" viewBox="0 0 200 200" fill="none">
+        <rect x="20" y="20" width="160" height="160" rx="8" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="45" y="45" width="110" height="110" rx="55" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M100 20 V180 M20 100 H180" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- 左側文案與行動呼籲 -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <!-- 米其林必比登推介榮譽徽章 -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-curtain-green text-paper-bg text-xs sm:text-sm tracking-wider shadow-sm">
+            <!-- 米其林星花意象 SVG -->
+            <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 8.8L21.5 9.2L16 13.8L17.8 20.8L12 16.9L6.2 20.8L8 13.8L2.5 9.2L9.6 8.8L12 2Z"/>
+            </svg>
+            <span>連續榮獲《臺灣米其林指南》必比登推介 Bib Gourmand</span>
+          </div>
+
+          <!-- 主標語 -->
+          <h1 class="font-serif-tc text-3xl sm:text-5xl lg:text-[52px] font-bold text-curtain-green leading-tight sm:leading-[1.22] tracking-wide">
+            吃菜配麵，<br />
+            順應節氣的<span class="text-wood-brown underline decoration-seal-red/40 decoration-2 underline-offset-8">週末風景</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            隱身台中西區中興街老宅，一週僅於週五至週日揭開深墨綠布簾。揉合江浙溫潤底蘊與川味辛香靈魂，盛上一碗暖心好麵與手作節氣小菜。
+          </p>
+
+          <!-- 核心營業提醒膠囊 -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1 text-xs sm:text-sm text-ink-charcoal">
+            <span class="px-3 py-1 rounded-md bg-paper-card border border-paper-border font-medium">🗓️ 週五、六、日營業</span>
+            <span class="px-3 py-1 rounded-md bg-paper-card border border-paper-border font-medium">💵 僅收現金 Cash Only</span>
+            <span class="px-3 py-1 rounded-md bg-paper-card border border-paper-border font-medium">🐾 寵物友善入內</span>
+          </div>
+
+          <!-- 行動按鈕 CTA -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
+            <a href="#menu" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-curtain-green hover:bg-curtain-dark text-paper-bg font-medium tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+              <span>瀏覽節氣菜單與試算</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <a href="#info" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-paper-card hover:bg-white text-curtain-green border border-curtain-green/30 font-medium tracking-wider transition-all flex items-center justify-center gap-2">
+              <span>查看營業時間與地圖</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右側原創老宅茶席與麵碗藝術插畫 -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm sm:max-w-md bg-paper-card p-6 sm:p-8 rounded-2xl border border-paper-border shadow-lg animate-float-slow">
+            <!-- 四角中式回紋邊框裝飾 -->
+            <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-wood-brown/50"></div>
+            <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-wood-brown/50"></div>
+            <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-wood-brown/50"></div>
+            <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-wood-brown/50"></div>
+
+            <!-- 原創 SVG 插畫：騎樓暖簾、青花瓷麵碗、熱氣與繡球花紋 -->
+            <svg viewBox="0 0 360 340" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繡球麵店意象插畫：深綠暖簾與熱騰騰的獅子頭酸白菜湯麵">
+              <!-- 背景圓月窗景 -->
+              <circle cx="180" cy="165" r="130" fill="#F2ECE1" stroke="#D8CEBE" stroke-width="1.5"/>
+              
+              <!-- 頂部三片深墨綠騎樓布簾 (Noren) -->
+              <path d="M55 38 H135 V112 C135 116 132 119 128 119 H62 C58 119 55 116 55 112 V38 Z" fill="#1E352F"/>
+              <path d="M140 38 H220 V112 C220 116 217 119 213 119 H147 C143 119 140 116 140 112 V38 Z" fill="#1E352F"/>
+              <path d="M225 38 H305 V112 C305 116 302 119 298 119 H232 C228 119 225 116 225 112 V38 Z" fill="#1E352F"/>
+              <!-- 掛簾竹竿 -->
+              <rect x="42" y="33" width="276" height="6" rx="3" fill="#8C5A3C"/>
+              <!-- 布簾白字「繡」「球」「麵」 -->
+              <text x="95" y="84" text-anchor="middle" fill="#F8F5EE" font-family="'Noto Serif TC', serif" font-size="22" font-weight="700">繡</text>
+              <text x="180" y="84" text-anchor="middle" fill="#F8F5EE" font-family="'Noto Serif TC', serif" font-size="22" font-weight="700">球</text>
+              <text x="265" y="84" text-anchor="middle" fill="#F8F5EE" font-family="'Noto Serif TC', serif" font-size="22" font-weight="700">麵</text>
+
+              <!-- 裊裊上升的熱氣線條 -->
+              <path d="M145 182 C138 168, 154 155, 146 140" stroke="#8C5A3C" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+              <path d="M180 176 C172 160, 190 146, 180 130" stroke="#8C5A3C" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              <path d="M215 182 C208 168, 224 155, 216 140" stroke="#8C5A3C" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+              <!-- 湯麵碗中內容物：獅子頭與青蔥、麵條 -->
+              <ellipse cx="180" cy="212" rx="76" ry="20" fill="#E6C79C"/>
+              <!-- 手打獅子頭 -->
+              <circle cx="165" cy="204" r="19" fill="#9E5634"/>
+              <circle cx="160" cy="199" r="4" fill="#B86E4B" opacity="0.7"/>
+              <circle cx="198" cy="206" r="16" fill="#8C4828"/>
+              <!-- 酸白菜與蔥花點綴 -->
+              <path d="M135 210 Q155 218 175 212" stroke="#F4E3B2" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="182" cy="197" r="3" fill="#3B6E4C"/>
+              <circle cx="148" cy="202" r="2.5" fill="#3B6E4C"/>
+
+              <!-- 溫潤老瓷碗身 -->
+              <path d="M98 212 C98 262, 134 282, 180 282 C226 282, 262 262, 262 212 Z" fill="#FCFBF7" stroke="#1E352F" stroke-width="2.5"/>
+              <!-- 碗身青花波浪紋 -->
+              <path d="M108 232 Q126 240 144 232 T180 232 T216 232 T252 232" stroke="#1E352F" stroke-width="1.5" fill="none"/>
+              <!-- 碗底圈足 -->
+              <path d="M152 282 L156 292 H204 L208 282" fill="#E4DDD0" stroke="#1E352F" stroke-width="2"/>
+
+              <!-- 筷子 -->
+              <line x1="225" y1="186" x2="310" y2="165" stroke="#8C5A3C" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="228" y1="194" x2="312" y2="177" stroke="#8C5A3C" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- 右下角赤陶紅落款印章 -->
+              <g transform="translate(278, 252)">
+                <rect x="0" y="0" width="34" height="34" rx="4" fill="#B83B2B"/>
+                <text x="17" y="15" text-anchor="middle" fill="#FCFBF7" font-family="'Noto Serif TC', serif" font-size="10" font-weight="700">節氣</text>
+                <text x="17" y="27" text-anchor="middle" fill="#FCFBF7" font-family="'Noto Serif TC', serif" font-size="10" font-weight="700">私房</text>
+              </g>
+            </svg>
+
+            <div class="mt-3 pt-3 border-t border-paper-border flex items-center justify-between text-xs text-ink-muted">
+              <span class="font-serif-tc">臺中・西區中興街一〇二號</span>
+              <span class="text-seal-red font-medium">週五至週日限定</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 品牌故事與空間美學 ==================== -->
+  <section id="story" class="py-16 sm:py-24 bg-paper-card border-b border-paper-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- 直排/橫排古典引題 -->
+        <div class="lg:col-span-4 flex flex-col items-center lg:items-start">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="seal-stamp px-2 py-0.5 text-xs font-serif-tc font-bold rounded-xs">初心</span>
+            <span class="text-xs tracking-[0.25em] text-wood-brown uppercase font-medium">Brand Philosophy</span>
+          </div>
+          <h2 class="font-serif-tc text-3xl sm:text-4xl font-bold text-curtain-green leading-snug text-center lg:text-left">
+            一週只開三天的<br />職人慢火堅持
+          </h2>
+          <div class="w-16 h-0.5 bg-seal-red my-6"></div>
+          <p class="text-sm text-ink-muted leading-relaxed text-center lg:text-left">
+            「好的高湯與手打丸子需要時間沉澱，順應時令挑揀當季鮮蔬，才能端出不負饕客久候的一餐。」
+          </p>
+        </div>
+
+        <!-- 三大品牌核心價值卡片 -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <!-- 卡片 1 -->
+          <div class="bg-paper-bg p-6 rounded-2xl border border-paper-border hover:border-wood-brown/50 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-curtain-green/10 text-curtain-green flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif-tc text-lg font-bold text-curtain-green mb-2">四日備料・三日款待</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              週一至週四閉門慢熬湯底、手打獅子頭與煉製蔥油蝦油；僅於週五、六、日開門，獻上最佳狀態的私房麵食。
+            </p>
+          </div>
+
+          <!-- 卡片 2 -->
+          <div class="bg-paper-bg p-6 rounded-2xl border border-paper-border hover:border-wood-brown/50 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-wood-brown/10 text-wood-brown flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+            </div>
+            <h3 class="font-serif-tc text-lg font-bold text-curtain-green mb-2">中興街老宅茶席感</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              鄰近勤美綠園道與審計新村，保留磨石子地、老木窗櫺與柔和光影，讓吃麵如同在靜謐茶席間歇腳。
+            </p>
+          </div>
+
+          <!-- 卡片 3 -->
+          <div class="bg-paper-bg p-6 rounded-2xl border border-paper-border hover:border-wood-brown/50 transition-all">
+            <div class="w-11 h-11 rounded-xl bg-seal-red/10 text-seal-red flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif-tc text-lg font-bold text-curtain-green mb-2">葷素共食・寵物友善</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              不僅有經典獅子頭與川味辣麵，亦備有蔬食友善的松露白胡麻拌麵與多款節氣時蔬小菜，毛孩也能一同入內。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 互動式數位菜單與「模擬點餐計算機」 ==================== -->
+  <section id="menu" class="py-16 sm:py-24 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- 區塊標題 -->
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-2 mb-3">
+          <span class="seal-stamp px-2 py-0.5 text-xs font-serif-tc font-bold rounded-xs">食單</span>
+          <span class="text-xs tracking-[0.25em] text-wood-brown uppercase font-medium">Seasonal Menu & Calculator</span>
+        </div>
+        <h2 class="font-serif-tc text-3xl sm:text-4xl font-bold text-curtain-green mb-3">節氣私房菜單與點餐試算</h2>
+        <p class="text-sm sm:text-base text-ink-muted">
+          排隊候位時可先於此勾選想吃的麵點與 $50 櫥櫃小菜，預先試算現金總金額與辣度偏好。
+        </p>
+      </div>
+
+      <!-- 分類篩選標籤列 -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" role="tablist" aria-label="菜單分類篩選">
+        <button type="button" data-category="all" class="menu-filter-btn active px-4 sm:px-5 py-2 rounded-full text-sm font-medium bg-curtain-green text-paper-bg shadow-xs transition-all">
+          全部品項
+        </button>
+        <button type="button" data-category="soup-noodle" class="menu-filter-btn px-4 sm:px-5 py-2 rounded-full text-sm font-medium bg-paper-card text-ink-charcoal border border-paper-border hover:border-curtain-green transition-all">
+          招牌湯麵
+        </button>
+        <button type="button" data-category="dry-noodle" class="menu-filter-btn px-4 sm:px-5 py-2 rounded-full text-sm font-medium bg-paper-card text-ink-charcoal border border-paper-border hover:border-curtain-green transition-all">
+          風味拌麵
+        </button>
+        <button type="button" data-category="side-dish" class="menu-filter-btn px-4 sm:px-5 py-2 rounded-full text-sm font-medium bg-paper-card text-ink-charcoal border border-paper-border hover:border-curtain-green transition-all">
+          節氣小菜 ($50均一)
+        </button>
+        <button type="button" data-category="soup-tea" class="menu-filter-btn px-4 sm:px-5 py-2 rounded-full text-sm font-medium bg-paper-card text-ink-charcoal border border-paper-border hover:border-curtain-green transition-all">
+          暖心湯品與茶飲
+        </button>
+      </div>
+
+      <!-- 主體網格：左側菜單卡片列表 (8欄) + 右側桌面版點餐試算面板 (4欄) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- 左側菜單卡片容器 -->
+        <div id="menu-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- 由 JavaScript 動態渲染菜色卡片 -->
+        </div>
+
+        <!-- 右側桌面版「我的點餐清單（現金預算試算）」 -->
+        <aside class="hidden lg:block lg:col-span-4 sticky top-24 bg-paper-card rounded-2xl border border-paper-border shadow-md overflow-hidden">
+          <div class="bg-curtain-green text-paper-bg px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-serif-tc text-lg font-bold tracking-wider">我的點餐試算單</span>
+            </div>
+            <button type="button" onclick="clearCart()" class="text-xs text-paper-bg/80 hover:text-white underline">清空重選</button>
+          </div>
+
+          <div class="p-6 space-y-5">
+            <!-- 辣度偏好選擇 -->
+            <div>
+              <label class="block text-xs font-medium text-ink-muted mb-2">🌶️ 整單辣度偏好備註：</label>
+              <div class="grid grid-cols-4 gap-1.5" id="desktop-spice-selector">
+                <button type="button" data-spice="不辣" class="spice-btn py-1.5 text-xs rounded-lg border border-curtain-green bg-curtain-green text-paper-bg font-medium">不辣</button>
+                <button type="button" data-spice="微辣" class="spice-btn py-1.5 text-xs rounded-lg border border-paper-border bg-paper-bg text-ink-charcoal hover:border-curtain-green">微辣</button>
+                <button type="button" data-spice="小辣" class="spice-btn py-1.5 text-xs rounded-lg border border-paper-border bg-paper-bg text-ink-charcoal hover:border-curtain-green">小辣</button>
+                <button type="button" data-spice="中辣" class="spice-btn py-1.5 text-xs rounded-lg border border-paper-border bg-paper-bg text-ink-charcoal hover:border-curtain-green">中辣</button>
+              </div>
+            </div>
+
+            <!-- 已選品項列表 -->
+            <div id="desktop-cart-items" class="space-y-3 max-h-[320px] overflow-y-auto pr-1 divide-y divide-paper-border/70">
+              <!-- 由 JS 渲染 -->
+            </div>
+
+            <!-- 總計與現金提醒 -->
+            <div class="pt-4 border-t border-paper-border space-y-3">
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm text-ink-muted">預估現金總額 (<span id="desktop-total-count">0</span> 份)</span>
+                <span class="font-serif-tc text-2xl font-bold text-seal-red">NT$ <span id="desktop-total-price">0</span></span>
+              </div>
+
+              <!-- 現金專屬提醒框 -->
+              <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-900 leading-relaxed flex items-start gap-2">
+                <span class="text-base leading-none">💵</span>
+                <span><strong>本店僅收現金 (Cash Only)</strong>，無提供刷卡或行動支付，排隊時請先備妥剛好的零錢與鈔票喔！</span>
+              </div>
+
+              <!-- 複製點餐清單按鈕 (方便傳給同行友人) -->
+              <button type="button" onclick="copyOrderSummary()" class="w-full py-2.5 px-4 rounded-xl bg-wood-brown hover:bg-wood-brown/90 text-paper-bg text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                </svg>
+                <span>複製點餐清單傳給同行親友</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 現場點餐四步驟指南 ==================== -->
+  <section id="steps" class="py-16 sm:py-24 bg-curtain-green text-paper-bg relative overflow-hidden">
+    <!-- 細微幾何背景 -->
+    <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#F8F5EE 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="inline-block px-3 py-1 rounded-full bg-paper-bg/10 text-amber-200 text-xs tracking-widest mb-3">初訪必讀・候位指南</span>
+        <h2 class="font-serif-tc text-3xl sm:text-4xl font-bold tracking-wide mb-3">現場點餐四步驟</h2>
+        <p class="text-sm sm:text-base text-paper-bg/80">
+          本店不接受預約訂位，全面採現場候位制。依循以下四個步驟，讓用餐節奏從容優雅。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="bg-curtain-dark/80 border border-paper-bg/15 rounded-2xl p-6 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-serif-tc text-3xl font-bold text-amber-300/90">壹</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-paper-bg/10 text-paper-bg/80">Step 01</span>
+          </div>
+          <h3 class="font-serif-tc text-xl font-bold mb-2">門口取單劃記麵食</h3>
+          <p class="text-sm text-paper-bg/75 leading-relaxed">
+            抵達店門口後，先拿取紙本菜單勾選想吃的招牌湯麵或風味拌麵，並標註人數。
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-curtain-dark/80 border border-paper-bg/15 rounded-2xl p-6 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-serif-tc text-3xl font-bold text-amber-300/90">貳</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-paper-bg/10 text-paper-bg/80">Step 02</span>
+          </div>
+          <h3 class="font-serif-tc text-xl font-bold mb-2">入內挑選 $50 小菜</h3>
+          <p class="text-sm text-paper-bg/75 leading-relaxed">
+            依店員引導進入店內，於玻璃小菜櫥櫃前親自挑選當日手作節氣小菜（每碟均一價 $50）。
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-curtain-dark/80 border border-paper-bg/15 rounded-2xl p-6 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-serif-tc text-3xl font-bold text-amber-300/90">參</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-paper-bg/10 text-paper-bg/80">Step 03</span>
+          </div>
+          <h3 class="font-serif-tc text-xl font-bold mb-2">櫃檯現金結帳</h3>
+          <p class="text-sm text-paper-bg/75 leading-relaxed">
+            將劃記好的菜單交給櫃檯人員並<strong>以現金結帳</strong>（僅收現金，無電子支付或刷卡）。
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-curtain-dark/80 border border-paper-bg/15 rounded-2xl p-6 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-serif-tc text-3xl font-bold text-amber-300/90">肆</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-paper-bg/10 text-paper-bg/80">Step 04</span>
+          </div>
+          <h3 class="font-serif-tc text-xl font-bold mb-2">依序入座靜享美食</h3>
+          <p class="text-sm text-paper-bg/75 leading-relaxed">
+            依安排座位入座，先品嚐清爽開胃小菜，靜候現煮熱騰騰的江浙川味麵點上桌。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 交通與營業資訊區 ==================== -->
+  <section id="info" class="py-16 sm:py-24 bg-paper-bg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 mb-3">
+          <span class="seal-stamp px-2 py-0.5 text-xs font-serif-tc font-bold rounded-xs">尋訪</span>
+          <span class="text-xs tracking-[0.25em] text-wood-brown uppercase font-medium">Location & Hours</span>
+        </div>
+        <h2 class="font-serif-tc text-3xl sm:text-4xl font-bold text-curtain-green">營業時段與交通指南</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- 左側：詳細營業時間表與店鋪資訊 (7欄) -->
+        <div class="lg:col-span-7 bg-paper-card rounded-2xl border border-paper-border p-6 sm:p-8 shadow-xs flex flex-col justify-between space-y-6">
+          
+          <!-- 即時狀態橫幅 -->
+          <div id="info-status-banner" class="p-4 rounded-xl bg-curtain-green/5 border border-curtain-green/20 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span id="info-status-dot" class="w-3 h-3 rounded-full bg-emerald-600 shrink-0"></span>
+              <div>
+                <p id="info-status-title" class="font-serif-tc font-bold text-curtain-green text-base">正在偵測目前營業時段...</p>
+                <p id="info-status-sub" class="text-xs text-ink-muted mt-0.5">系統依據您裝置的當地時間自動計算</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 資訊條目列表 -->
+          <div class="space-y-4 text-sm sm:text-base">
+            <!-- 地址 -->
+            <div class="flex items-start gap-3.5 pb-4 border-b border-paper-border">
+              <div class="w-9 h-9 rounded-lg bg-wood-brown/10 text-wood-brown flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <span class="text-xs text-ink-muted block">店址資訊</span>
+                <p class="font-medium text-ink-charcoal mt-0.5">403 臺中市西區中興里中興街102號</p>
+                <p class="text-xs text-wood-brown mt-1">鄰近勤美誠品綠園道、草悟道、審計新村商圈</p>
+              </div>
+            </div>
+
+            <!-- 電話與一鍵複製 -->
+            <div class="flex items-start gap-3.5 pb-4 border-b border-paper-border">
+              <div class="w-9 h-9 rounded-lg bg-curtain-green/10 text-curtain-green flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs text-ink-muted block">聯絡電話（不接受電話訂位）</span>
+                  <a href="tel:0975892139" class="font-serif-tc text-lg font-bold text-curtain-green hover:underline mt-0.5 inline-block">0975-892-139</a>
+                </div>
+                <button type="button" onclick="copyPhoneNumber()" class="px-3.5 py-2 rounded-lg bg-paper-bg hover:bg-curtain-green hover:text-paper-bg text-ink-charcoal border border-paper-border text-xs font-medium transition-colors flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  <span>複製電話</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 週營業時段表 -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-lg bg-seal-red/10 text-seal-red flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <span class="text-xs text-ink-muted block mb-2">一週營業時段表</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                  <div class="flex items-center justify-between p-2.5 rounded-lg bg-paper-bg border border-paper-border text-ink-muted">
+                    <span>週一 至 週四</span>
+                    <span class="font-medium text-seal-red">固定公休</span>
+                  </div>
+                  <div class="flex items-center justify-between p-2.5 rounded-lg bg-curtain-green/5 border border-curtain-green/20 font-medium text-curtain-green">
+                    <span>週五、六、日</span>
+                    <span>11:00–14:00 / 17:00–20:00</span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-ink-muted mt-2">※ 餐點與小菜皆為當日限量供應，若提早售完將提前打烊。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 導航按鈕 -->
+          <div class="pt-2">
+            <a href="https://www.google.com/maps/place/%E7%B9%A1%E7%90%83%E9%BA%B5%E5%BA%97/@24.1476511,120.6632645,17z" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-xl bg-curtain-green hover:bg-curtain-dark text-paper-bg font-medium text-center shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+              </svg>
+              <span>開啟 Google Maps 導航至繡球麵店</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右側：原創西區散步地圖插畫 & 停車提醒卡片 (5欄) -->
+        <div class="lg:col-span-5 bg-paper-card rounded-2xl border border-paper-border p-6 sm:p-8 shadow-xs flex flex-col justify-between space-y-6">
+          <div>
+            <h3 class="font-serif-tc text-xl font-bold text-curtain-green mb-2">中興街散步地圖與停車建議</h3>
+            <p class="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              中興街巷弄較為窄小，且勤美商圈假日車潮眾多，路邊停車位較難尋。建議多利用周邊收費停車場或騎車、搭乘公車散步前來。
+            </p>
+          </div>
+
+          <!-- 原創手繪風格台中西區地理示意圖 SVG -->
+          <div class="rounded-xl overflow-hidden border border-paper-border bg-[#F3EFE6] p-3">
+            <svg viewBox="0 0 360 230" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="台中西區中興街102號周邊地理示意圖">
+              <!-- 草悟道綠帶 -->
+              <rect x="65" y="0" width="28" height="230" fill="#DCE6DC"/>
+              <text x="79" y="115" text-anchor="middle" fill="#4A6B53" font-size="10" font-family="'Noto Sans TC', sans-serif" transform="rotate(-90 79 115)">草悟道・市民廣場綠園道</text>
+
+              <!-- 向上路 / 公益路橫向幹道 -->
+              <rect x="0" y="36" width="360" height="16" fill="#E6DFD3"/>
+              <text x="240" y="47" text-anchor="middle" fill="#7A7267" font-size="9">公益路一段（勤美誠品綠園道）</text>
+
+              <rect x="0" y="176" width="360" height="16" fill="#E6DFD3"/>
+              <text x="240" y="187" text-anchor="middle" fill="#7A7267" font-size="9">向上路一段（往審計新村）</text>
+
+              <!-- 中興街直向街道 -->
+              <rect x="175" y="0" width="18" height="230" fill="#E6DFD3"/>
+              <text x="184" y="216" text-anchor="middle" fill="#5C5852" font-size="9" font-weight="600">中興街</text>
+
+              <!-- 周邊地標標記 -->
+              <rect x="102" y="60" width="64" height="26" rx="4" fill="#FCFBF7" stroke="#C4B8A5"/>
+              <text x="134" y="76" text-anchor="middle" fill="#5C5852" font-size="9">勤美誠品</text>
+
+              <rect x="102" y="142" width="64" height="26" rx="4" fill="#FCFBF7" stroke="#C4B8A5"/>
+              <text x="134" y="158" text-anchor="middle" fill="#5C5852" font-size="9">審計新村</text>
+
+              <!-- 停車建議標記 P -->
+              <circle cx="265" cy="82" r="11" fill="#1E352F"/>
+              <text x="265" y="86" text-anchor="middle" fill="#FCFBF7" font-size="11" font-weight="bold">P</text>
+              <text x="265" y="104" text-anchor="middle" fill="#5C5852" font-size="8.5">市民廣場/周邊停車場</text>
+
+              <!-- 繡球麵店位置高亮圖釘 -->
+              <circle cx="204" cy="114" r="18" fill="#B83B2B" opacity="0.16"/>
+              <circle cx="204" cy="114" r="7" fill="#B83B2B" stroke="#FCFBF7" stroke-width="2"/>
+              <rect x="218" y="99" width="118" height="30" rx="6" fill="#B83B2B"/>
+              <text x="277" y="113" text-anchor="middle" fill="#FCFBF7" font-family="'Noto Serif TC', serif" font-size="10.5" font-weight="bold">繡球麵店</text>
+              <text x="277" y="124" text-anchor="middle" fill="#FCE8E6" font-size="8">中興街 102 號</text>
+            </svg>
+          </div>
+
+          <!-- 交通小叮嚀列表 -->
+          <ul class="space-y-2 text-xs text-ink-muted">
+            <li class="flex items-start gap-2">
+              <span class="text-wood-brown font-bold">●</span>
+              <span><strong>開車族建議：</strong>可停放於「市民廣場地下停車場」或「草悟道周邊收費停車場」，步行約 4～6 分鐘可達。</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-wood-brown font-bold">●</span>
+              <span><strong>公車族建議：</strong>搭乘公車至「草悟道(市民廣場)」或「向上忠明南路口」站下車步行即可。</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. 頁尾 Footer ==================== -->
+  <footer class="bg-curtain-dark text-paper-bg/80 border-t border-paper-bg/10 pb-24 lg:pb-12 pt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-paper-bg/10">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-sm bg-seal-red text-paper-bg flex items-center justify-center font-serif-tc font-bold text-sm">繡球</div>
+          <div>
+            <p class="font-serif-tc text-lg font-bold text-paper-bg tracking-wider">繡球麵店</p>
+            <p class="text-xs text-paper-bg/60">吃菜配麵，順應節氣的週末風景</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6 text-xs text-paper-bg/75">
+          <span>臺中市西區中興街102號</span>
+          <span>0975-892-139</span>
+          <span>週五至週日 11:00–14:00 / 17:00–20:00</span>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-paper-bg/50">
+        <p>© 2026 繡球麵店 XiuQiu Noodles. All Rights Reserved.</p>
+        <p>僅收現金 Cash Only・現場候位制・寵物友善</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 手機/平板底部浮動「我的點餐試算Bar」 ==================== -->
+  <div id="mobile-floating-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-curtain-green text-paper-bg border-t border-paper-bg/15 shadow-2xl px-4 py-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3" onclick="toggleMobileCartDrawer()">
+        <div class="relative">
+          <div class="w-10 h-10 rounded-xl bg-paper-bg/10 flex items-center justify-center">
+            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <span id="mobile-badge-count" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-seal-red text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </div>
+        <div>
+          <p class="text-[11px] text-paper-bg/75">預估現金總額 (點擊看明細)</p>
+          <p class="font-serif-tc text-lg font-bold text-amber-200">NT$ <span id="mobile-bar-total">0</span></p>
+        </div>
+      </div>
+
+      <button type="button" onclick="toggleMobileCartDrawer()" class="px-4 py-2.5 rounded-xl bg-seal-red hover:bg-seal-red/90 text-white text-xs sm:text-sm font-medium shadow-sm">
+        檢視試算單
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 手機版點餐明細抽屜 Modal ==================== -->
+  <div id="mobile-cart-drawer" class="fixed inset-0 z-50 hidden">
+    <!-- 半透明黑遮罩 -->
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-xs" onclick="toggleMobileCartDrawer()"></div>
+    <!-- 底部上滑面板 -->
+    <div class="absolute bottom-0 inset-x-0 bg-paper-card rounded-t-3xl max-h-[85vh] flex flex-col shadow-2xl border-t border-paper-border">
+      <div class="px-6 py-4 border-b border-paper-border flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-tc text-lg font-bold text-curtain-green">我的點餐試算單</h3>
+          <p class="text-xs text-ink-muted">候位時先算好現金預算，結帳更從容</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="clearCart()" class="text-xs text-seal-red underline">清空</button>
+          <button type="button" onclick="toggleMobileCartDrawer()" class="p-2 rounded-full bg-paper-bg text-ink-charcoal" aria-label="關閉">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- 辣度偏好 -->
+        <div>
+          <label class="block text-xs font-medium text-ink-muted mb-2">🌶️ 整單辣度偏好備註：</label>
+          <div class="grid grid-cols-4 gap-2" id="mobile-spice-selector">
+            <button type="button" data-spice="不辣" class="spice-btn py-2 text-xs rounded-lg border border-curtain-green bg-curtain-green text-paper-bg font-medium">不辣</button>
+            <button type="button" data-spice="微辣" class="spice-btn py-2 text-xs rounded-lg border border-paper-border bg-paper-bg text-ink-charcoal">微辣</button>
+            <button type="button" data-spice="小辣" class="spice-btn py-2 text-xs rounded-lg border border-paper-border bg-paper-bg text-ink-charcoal">小辣</button>
+            <button type="button" data-spice="中辣" class="spice-btn py-2 text-xs rounded-lg border border-paper-border bg-paper-bg text-ink-charcoal">中辣</button>
+          </div>
+        </div>
+
+        <!-- 已選清單 -->
+        <div id="mobile-cart-items" class="space-y-3 divide-y divide-paper-border/70">
+          <!-- 由 JS 渲染 -->
+        </div>
+
+        <!-- 現金提醒 -->
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-2">
+          <span class="text-base leading-none">💵</span>
+          <span><strong>本店僅收現金 (Cash Only)</strong>，不接受信用卡或電子支付，請備妥剛好的零錢與鈔票。</span>
+        </div>
+      </div>
+
+      <div class="p-5 bg-paper-bg border-t border-paper-border space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm text-ink-muted">現金總金額</span>
+          <span class="font-serif-tc text-2xl font-bold text-seal-red">NT$ <span id="mobile-drawer-total">0</span></span>
+        </div>
+        <button type="button" onclick="copyOrderSummary()" class="w-full py-3 rounded-xl bg-curtain-green text-paper-bg text-sm font-medium flex items-center justify-center gap-2">
+          <span>複製點餐清單傳給同行親友</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 輕量級提示訊息框 Toast (取代 alert) ==================== -->
+  <div id="toast-notification" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div class="bg-ink-charcoal text-paper-bg px-5 py-2.5 rounded-full shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 border border-paper-bg/15">
+      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+      <span id="toast-message">訊息提示</span>
+    </div>
+  </div>
+
+  <!-- ==================== 互動邏輯與狀態管理 JavaScript ==================== -->
+  <script>
+    /**
+     * 1. 繡球麵店真實招牌菜單資料庫
+     */
+    const MENU_ITEMS = [
+      {
+        id: 'lion-head-noodle',
+        name: '獅子頭酸白菜湯麵',
+        price: 280,
+        category: 'soup-noodle',
+        categoryLabel: '招牌湯麵',
+        tag: '鎮店必點・必比登推薦',
+        tagColor: 'bg-seal-red text-white',
+        description: '每日手打扎實獅子頭，慢火煨煮入味，搭配天然發酵的溫潤清甜酸白菜湯頭，層次醇厚不膩口。',
+        dietary: '經典葷食'
+      },
+      {
+        id: 'garlic-shrimp-noodle',
+        name: '蒜香油封鮮蝦拌麵',
+        price: 160,
+        category: 'dry-noodle',
+        categoryLabel: '風味拌麵',
+        tag: '人氣鮮味',
+        tagColor: 'bg-wood-brown text-white',
+        description: '貼心去殼的彈牙鮮蝦仁，拌入慢火煉製的濃郁蒜香蝦油與秘製醬汁，麵條Q彈裹滿海味香氣。',
+        dietary: '海鮮'
+      },
+      {
+        id: 'spicy-chicken-jelly',
+        name: '雞白肉片酸辣涼粉',
+        price: 180,
+        category: 'dry-noodle',
+        categoryLabel: '風味拌麵',
+        tag: '川味魂・開胃首選',
+        tagColor: 'bg-seal-red/90 text-white',
+        description: '滑溜透亮的寬涼粉鋪上舒肥軟嫩雞白肉片，淋上自製川味紅油與鎮江香醋，酸麻香辣十分過癮。',
+        dietary: '可調辣度'
+      },
+      {
+        id: 'truffle-sesame-noodle',
+        name: '松露白胡麻拌麵',
+        price: 160,
+        category: 'dry-noodle',
+        categoryLabel: '風味拌麵',
+        tag: '蔬食友善',
+        tagColor: 'bg-curtain-green text-white',
+        description: '特選濃醇白胡麻醬融合淡雅黑松露醬香氣，溫潤絲滑的堅果脂香包覆每根麵條，蔬食者亦可安心享用。',
+        dietary: '五辛素/蔬食友善'
+      },
+      {
+        id: 'shanghai-scallion-noodle',
+        name: '上海蔥油拌麵',
+        price: 90,
+        category: 'dry-noodle',
+        categoryLabel: '風味拌麵',
+        tag: '江浙經典',
+        tagColor: 'bg-wood-brown/85 text-white',
+        description: '遵循江浙古法，以小火慢熬翠綠青蔥至焦香釋放甜味，搭配甘醇醬油拌勻，簡單卻最見真功夫。',
+        dietary: '經典江浙'
+      },
+      {
+        id: 'seasonal-side-dishes',
+        name: '季節櫥櫃小菜（均一價）',
+        price: 50,
+        category: 'side-dish',
+        categoryLabel: '節氣小菜',
+        tag: '入內櫥櫃現選',
+        tagColor: 'bg-curtain-green/90 text-white',
+        description: '依當日節氣時令製作，常見品項如：綿密蜜芋頭、嗆辣四季豆、涼拌脆木耳、川味口水雞小碟等（實際品項以現場櫥櫃為準）。',
+        dietary: '每碟 $50'
+      },
+      {
+        id: 'clear-chicken-soup',
+        name: '老火清燉雞湯 / 酸白菜清湯',
+        price: 70,
+        category: 'soup-tea',
+        categoryLabel: '暖心湯品與茶飲',
+        tag: '搭配拌麵良伴',
+        tagColor: 'bg-wood-brown/75 text-white',
+        description: '點選風味拌麵時的暖胃好搭檔，湯頭清澈甘甜，喝得出食材原味（依當日熬煮湯品供應）。',
+        dietary: '暖胃湯品'
+      },
+      {
+        id: 'seasonal-herbal-tea',
+        name: '古早味冷泡茶 / 節氣涼飲',
+        price: 50,
+        category: 'soup-tea',
+        categoryLabel: '暖心湯品與茶飲',
+        tag: '解膩回甘',
+        tagColor: 'bg-curtain-green/80 text-white',
+        description: '嚴選台灣茶葉冷泡或依季節熬煮的酸梅湯、洛神花茶，清爽解膩，為川味與江浙料理畫下甘甜句點。',
+        dietary: '冷飲'
+      }
+    ];
+
+    /**
+     * 2. 應用程式狀態 (購物車與辣度)
+     */
+    let cart = {}; // 格式: { itemId: quantity }
+    let selectedSpice = '不辣';
+    let currentCategory = 'all';
+
+    /**
+     * 3. 即時營業狀態自動計算邏輯
+     * 營業時間規則：一週僅營業週五(5)、週六(6)、週日(0)
+     * 午間時段：11:00 - 14:00
+     * 晚間時段：17:00 - 20:00
+     * 週一(1)至週四(4)固定公休
+     */
+    function updateLiveBusinessStatus() {
+      const now = new Date();
+      const day = now.getDay(); // 0 = 週日, 1 = 週一, ..., 5 = 週五, 6 = 週六
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const currentMinutes = hours * 60 + minutes;
+
+      const lunchStart = 11 * 60;      // 660
+      const lunchEnd = 14 * 60;        // 840
+      const dinnerStart = 17 * 60;     // 1020
+      const dinnerEnd = 20 * 60;       // 1200
+
+      const isWeekendOpenDay = (day === 5 || day === 6 || day === 0);
+
+      let badgeText = '';
+      let dotClass = '';
+      let bannerTitle = '';
+      let bannerSub = '';
+
+      if (isWeekendOpenDay) {
+        if (currentMinutes >= lunchStart && currentMinutes < lunchEnd) {
+          // 午間營業中
+          const minsLeft = lunchEnd - currentMinutes;
+          badgeText = '午間營業中・歡迎現場候位';
+          dotClass = 'bg-emerald-500 animate-pulse';
+          bannerTitle = '目前為「午間營業時段」 (11:00–14:00)';
+          bannerSub = minsLeft <= 45
+            ? `距離午間休息還有約 ${minsLeft} 分鐘，建議盡早抵達現場取單。`
+            : '歡迎前往中興街 102 號門口取單候位，僅收現金。';
+        } else if (currentMinutes >= dinnerStart && currentMinutes < dinnerEnd) {
+          // 晚間營業中
+          const minsLeft = dinnerEnd - currentMinutes;
+          badgeText = '晚間營業中・歡迎現場候位';
+          dotClass = 'bg-emerald-500 animate-pulse';
+          bannerTitle = '目前為「晚間營業時段」 (17:00–20:00)';
+          bannerSub = minsLeft <= 45
+            ? `距離晚間打烊還有約 ${minsLeft} 分鐘，部分人氣品項可能提前售完。`
+            : '歡迎前往中興街 102 號門口取單候位，僅收現金。';
+        } else if (currentMinutes < lunchStart) {
+          // 營業日早上尚未開門
+          const minsToOpen = lunchStart - currentMinutes;
+          const h = Math.floor(minsToOpen / 60);
+          const m = minsToOpen % 60;
+          const timeStr = h > 0 ? `${h} 小時 ${m} 分鐘` : `${m} 分鐘`;
+          badgeText = `尚未開門・距 11:00 還有 ${timeStr}`;
+          dotClass = 'bg-amber-500';
+          bannerTitle = '今日有營業・午間 11:00 準時揭簾';
+          bannerSub = `距離午間開門還有約 ${timeStr}，可先於上方菜單試算想點的餐點。`;
+        } else if (currentMinutes >= lunchEnd && currentMinutes < dinnerStart) {
+          // 午間休息備料中
+          const minsToDinner = dinnerStart - currentMinutes;
+          const h = Math.floor(minsToDinner / 60);
+          const m = minsToDinner % 60;
+          const timeStr = h > 0 ? `${h} 小時 ${m} 分鐘` : `${m} 分鐘`;
+          badgeText = `午間休息中・17:00 晚市開門`;
+          dotClass = 'bg-amber-500';
+          bannerTitle = '午間休息備料中 (14:00–17:00)';
+          bannerSub = `距離晚間 17:00 營業還有約 ${timeStr}。`;
+        } else {
+          // 營業日晚間 20:00 已打烊
+          if (day === 0) {
+            badgeText = '今日已打烊・週一至四公休';
+            dotClass = 'bg-seal-red';
+            bannerTitle = '本週營業已圓滿結束（週一至週四公休）';
+            bannerSub = '感謝週末蒞臨，距離下週五 11:00 開門還有 5 天。';
+          } else {
+            badgeText = '今日已打烊・明日 11:00 營業';
+            dotClass = 'bg-seal-red';
+            bannerTitle = '今日晚間已打烊 (20:00 結束營業)';
+            bannerSub = '明日 11:00–14:00、17:00–20:00 繼續為您服務。';
+          }
+        }
+      } else {
+        // 週一 (1) 至 週四 (4) 公休日
+        const daysUntilFriday = 5 - day;
+        badgeText = `公休中・距週五開門還有 ${daysUntilFriday} 天`;
+        dotClass = 'bg-seal-red';
+        bannerTitle = `週一至週四固定公休（距離週五開門還有 ${daysUntilFriday} 天）`;
+        bannerSub = '職人閉門熬湯備料中，本週五 11:00 準時開門迎賓！';
+      }
+
+      // 更新 DOM
+      const badgeTextEl = document.getElementById('live-status-text');
+      const badgeDotEl = document.getElementById('live-status-dot');
+      const bannerTitleEl = document.getElementById('info-status-title');
+      const bannerSubEl = document.getElementById('info-status-sub');
+      const bannerDotEl = document.getElementById('info-status-dot');
+
+      if (badgeTextEl) badgeTextEl.textContent = badgeText;
+      if (badgeDotEl) badgeDotEl.className = `w-2 h-2 rounded-full shrink-0 ${dotClass}`;
+      if (bannerTitleEl) bannerTitleEl.textContent = bannerTitle;
+      if (bannerSubEl) bannerSubEl.textContent = bannerSub;
+      if (bannerDotEl) bannerDotEl.className = `w-3 h-3 rounded-full shrink-0 ${dotClass}`;
+    }
+
+    /**
+     * 4. 渲染菜單卡片
+     */
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      if (!grid) return;
+
+      const filteredItems = currentCategory === 'all'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === currentCategory);
+
+      grid.innerHTML = filteredItems.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <article class="bg-paper-card rounded-2xl border border-paper-border p-5 sm:p-6 flex flex-col justify-between shadow-xs hover:shadow-md hover:border-wood-brown/40 transition-all">
+            <div>
+              <!-- 頂部標籤與價格 -->
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-medium ${item.tagColor}">
+                  ${item.tag}
+                </span>
+                <span class="font-serif-tc text-xl font-bold text-seal-red shrink-0">
+                  $${item.price}
+                </span>
+              </div>
+
+              <!-- 菜名 -->
+              <h3 class="font-serif-tc text-xl font-bold text-curtain-green mb-2">
+                ${item.name}
+              </h3>
+
+              <!-- 菜色說明 -->
+              <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-4">
+                ${item.description}
+              </p>
+            </div>
+
+            <!-- 底部屬性與加入點餐試算控制 -->
+            <div class="pt-3 border-t border-paper-border/80 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-wood-brown font-medium bg-wood-brown/10 px-2 py-0.5 rounded-xs">
+                ${item.dietary}
+              </span>
+
+              ${qty === 0 ? `
+                <button type="button" onclick="updateItemQty('${item.id}', 1)" class="px-3.5 py-2 rounded-xl bg-curtain-green hover:bg-curtain-dark text-paper-bg text-xs font-medium transition-colors flex items-center gap-1.5 shadow-xs">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                  </svg>
+                  <span>加入點餐試算</span>
+                </button>
+              ` : `
+                <div class="flex items-center gap-2 bg-paper-bg border border-curtain-green/30 rounded-xl px-2 py-1">
+                  <button type="button" onclick="updateItemQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-paper-card hover:bg-curtain-green hover:text-white text-curtain-green font-bold flex items-center justify-center transition-colors" aria-label="減少一份">−</button>
+                  <span class="w-6 text-center text-sm font-bold text-curtain-green">${qty}</span>
+                  <button type="button" onclick="updateItemQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-curtain-green text-white font-bold flex items-center justify-center transition-colors" aria-label="增加一份">+</button>
+                </div>
+              `}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 5. 增減點餐數量並更新所有介面
+     */
+    function updateItemQty(itemId, delta) {
+      const current = cart[itemId] || 0;
+      const next = current + delta;
+
+      if (next <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+      }
+
+      renderMenu();
+      renderCart();
+
+      if (delta > 0) {
+        const item = MENU_ITEMS.find(i => i.id === itemId);
+        if (item) {
+          showToast(`已加入「${item.name}」至點餐試算`);
+        }
+      }
+    }
+
+    /**
+     * 6. 清空購物車
+     */
+    function clearCart() {
+      if (Object.keys(cart).length === 0) {
+        showToast('目前試算單已經是空的囉');
+        return;
+      }
+      cart = {};
+      renderMenu();
+      renderCart();
+      showToast('已清空點餐試算單');
+    }
+
+    /**
+     * 7. 渲染桌面版與手機版點餐試算清單
+     */
+    function renderCart() {
+      const entries = Object.entries(cart);
+      let totalCount = 0;
+      let totalPrice = 0;
+
+      const listHtml = entries.length === 0
+        ? `<div class="py-8 text-center text-xs text-ink-muted space-y-1">
+             <p class="text-sm font-serif-tc text-ink-charcoal">尚未選取任何餐點</p>
+             <p>點擊左側菜單「加入點餐試算」預估現金金額</p>
+           </div>`
+        : entries.map(([id, qty]) => {
+            const item = MENU_ITEMS.find(i => i.id === id);
+            if (!item) return '';
+            const subtotal = item.price * qty;
+            totalCount += qty;
+            totalPrice += subtotal;
+
+            return `
+              <div class="pt-3 first:pt-0 flex items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-medium text-ink-charcoal truncate">${item.name}</p>
+                  <p class="text-xs text-ink-muted">$${item.price} × ${qty} = <span class="font-medium text-seal-red">$${subtotal}</span></p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="updateItemQty('${id}', -1)" class="w-6 h-6 rounded-md bg-paper-bg border border-paper-border text-xs font-bold hover:border-curtain-green">−</button>
+                  <span class="w-5 text-center text-xs font-bold">${qty}</span>
+                  <button type="button" onclick="updateItemQty('${id}', 1)" class="w-6 h-6 rounded-md bg-curtain-green text-white text-xs font-bold">+</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      // 更新桌面版 DOM
+      const desktopList = document.getElementById('desktop-cart-items');
+      const desktopCount = document.getElementById('desktop-total-count');
+      const desktopPrice = document.getElementById('desktop-total-price');
+      if (desktopList) desktopList.innerHTML = listHtml;
+      if (desktopCount) desktopCount.textContent = totalCount;
+      if (desktopPrice) desktopPrice.textContent = totalPrice;
+
+      // 更新手機版 DOM
+      const mobileList = document.getElementById('mobile-cart-items');
+      const mobileBadge = document.getElementById('mobile-badge-count');
+      const mobileBarTotal = document.getElementById('mobile-bar-total');
+      const mobileDrawerTotal = document.getElementById('mobile-drawer-total');
+      if (mobileList) mobileList.innerHTML = listHtml;
+      if (mobileBadge) mobileBadge.textContent = totalCount;
+      if (mobileBarTotal) mobileBarTotal.textContent = totalPrice;
+      if (mobileDrawerTotal) mobileDrawerTotal.textContent = totalPrice;
+    }
+
+    /**
+     * 8. 設定辣度偏好同步更新
+     */
+    function setSpiceLevel(level) {
+      selectedSpice = level;
+      document.querySelectorAll('.spice-btn').forEach(btn => {
+        if (btn.dataset.spice === level) {
+          btn.className = 'spice-btn py-1.5 sm:py-2 text-xs rounded-lg border border-curtain-green bg-curtain-green text-paper-bg font-medium transition-colors';
+        } else {
+          btn.className = 'spice-btn py-1.5 sm:py-2 text-xs rounded-lg border border-paper-border bg-paper-bg text-ink-charcoal hover:border-curtain-green transition-colors';
+        }
+      });
+    }
+
+    /**
+     * 9. 複製文字到剪貼簿 (相容 iFrame 環境)
+     */
+    function copyTextToClipboard(text, successMsg) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function copyPhoneNumber() {
+      copyTextToClipboard('0975-892-139', '已複製店鋪電話：0975-892-139');
+    }
+
+    function copyOrderSummary() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        showToast('請先加入餐點再複製清單喔！');
+        return;
+      }
+
+      let total = 0;
+      const lines = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        if (!item) return '';
+        const sub = item.price * qty;
+        total += sub;
+        return `・${item.name} x${qty} ($${sub})`;
+      });
+
+      const summary = [
+        '【繡球麵店｜候位點餐試算清單】',
+        ...lines,
+        `🌶️ 辣度偏好：${selectedSpice}`,
+        `💵 預估現金總額：NT$ ${total}`,
+        '📍 地址：台中市西區中興街102號 (僅收現金)'
+      ].join('\n');
+
+      copyTextToClipboard(summary, '已複製點餐清單！可直接貼上 LINE 傳給親友');
+    }
+
+    /**
+     * 10. Toast 提示訊息控制
+     */
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2600);
+    }
+
+    /**
+     * 11. 手機版抽屜開關
+     */
+    function toggleMobileCartDrawer() {
+      const drawer = document.getElementById('mobile-cart-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden');
+    }
+
+    /**
+     * 12. 初始化事件監聽器
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // 初始化即時營業狀態並每分鐘自動更新
+      updateLiveBusinessStatus();
+      setInterval(updateLiveBusinessStatus, 60000);
+
+      // 初始化菜單與購物車
+      renderMenu();
+      renderCart();
+
+      // 分類篩選按鈕點擊事件
+      document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.dataset.category;
+          document.querySelectorAll('.menu-filter-btn').forEach(b => {
+            b.className = 'menu-filter-btn px-4 sm:px-5 py-2 rounded-full text-sm font-medium bg-paper-card text-ink-charcoal border border-paper-border hover:border-curtain-green transition-all';
+          });
+          btn.className = 'menu-filter-btn active px-4 sm:px-5 py-2 rounded-full text-sm font-medium bg-curtain-green text-paper-bg shadow-xs transition-all';
+          renderMenu();
+        });
+      });
+
+      // 辣度按鈕事件
+      document.querySelectorAll('.spice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setSpiceLevel(btn.dataset.spice);
+        });
+      });
+
+      // 手機版漢堡選單切換
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
