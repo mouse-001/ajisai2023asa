@@ -27,6 +27,7 @@
             'paper-border': '#E4DDD0',    /* 宣紙細紋邊框 */
             'wood-brown': '#8C5A3C',      /* 老宅木質暖棕 */
             'wood-light': '#B5896B',      /* 淺木色 */
+            'bamboo-green': '#60785A',    /* 竹葉沉靜青綠 */
             'seal-red': '#B83B2B',        /* 典雅赤陶紅印章 */
             'ink-charcoal': '#2A2A2A',    /* 深炭灰主文字 */
             'ink-muted': '#5C5852',       /* 淡墨輔助文字 */
@@ -77,9 +78,11 @@
     /* 老宅海棠花窗幾何底紋 */
     .lattice-pattern {
       background-image:
-        linear-gradient(to right, rgba(140, 90, 60, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(140, 90, 60, 0.08) 1px, transparent 1px);
-      background-size: 40px 40px;
+        radial-gradient(ellipse at 82% 18%, rgba(96, 120, 90, 0.10), transparent 34%),
+        radial-gradient(ellipse at 8% 82%, rgba(181, 137, 107, 0.10), transparent 32%),
+        linear-gradient(to right, rgba(140, 90, 60, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(140, 90, 60, 0.035) 1px, transparent 1px);
+      background-size: auto, auto, 64px 64px, 64px 64px;
     }
 
     /* 自訂捲軸美學 */
@@ -171,17 +174,20 @@
   <!-- ==================== 2. HERO 主視覺區 ==================== -->
   <section class="relative overflow-hidden lattice-pattern border-b border-paper-border">
     <!-- 背景裝飾：傳統老宅海棠花窗格柵 SVG -->
-    <div class="absolute inset-0 pointer-events-none opacity-15 flex justify-between items-center px-4">
-      <svg class="w-64 h-64 sm:w-96 sm:h-96 text-wood-brown -ml-20" viewBox="0 0 200 200" fill="none">
-        <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1.5"/>
-        <circle cx="100" cy="100" r="65" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
-        <path d="M100 10 V190 M10 100 H190 M36 36 L164 164 M164 36 L36 164" stroke="currentColor" stroke-width="1"/>
-        <rect x="55" y="55" width="90" height="90" rx="16" stroke="currentColor" stroke-width="1.5" transform="rotate(45 100 100)"/>
+    <div class="absolute inset-0 pointer-events-none opacity-[0.14] flex justify-between items-center px-4" aria-hidden="true">
+      <svg class="w-64 h-80 sm:w-80 sm:h-96 text-bamboo-green -ml-20 self-end" viewBox="0 0 200 260" fill="none">
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M48 260C54 211 47 166 57 118S58 54 62 0M101 260C96 211 108 166 100 122S108 53 119 8M151 260C143 213 155 172 149 126S160 62 171 20" stroke-width="5"/>
+          <path d="M52 208l-9-5m13-63-9-5m13-61-9-5m47 145 10-4m-11-62 10-4m-2-63 10-4m31 143 10-4m-13-61 10-5m-2-60 10-5" stroke-width="2.5"/>
+          <path d="M58 91C34 78 22 63 13 43c22 5 38 18 47 37m46 24c22-14 32-31 38-52-21 8-35 22-43 43m47 35c-22-12-34-27-43-48 21 7 37 19 46 39M59 174c-22-13-35-27-45-48 22 6 39 18 49 38m87 43c20-12 33-27 42-48-21 7-37 18-46 39" stroke-width="2"/>
+        </g>
       </svg>
-      <svg class="hidden lg:block w-80 h-80 text-curtain-green -mr-16" viewBox="0 0 200 200" fill="none">
-        <rect x="20" y="20" width="160" height="160" rx="8" stroke="currentColor" stroke-width="1.5"/>
-        <rect x="45" y="45" width="110" height="110" rx="55" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M100 20 V180 M20 100 H180" stroke="currentColor" stroke-width="1"/>
+      <svg class="hidden lg:block w-72 h-96 text-bamboo-green -mr-16 self-end" viewBox="0 0 200 260" fill="none">
+        <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M48 260C54 211 47 166 57 118S58 54 62 0M101 260C96 211 108 166 100 122S108 53 119 8M151 260C143 213 155 172 149 126S160 62 171 20" stroke-width="5"/>
+          <path d="M52 208l-9-5m13-63-9-5m13-61-9-5m47 145 10-4m-11-62 10-4m-2-63 10-4m31 143 10-4m-13-61 10-5m-2-60 10-5" stroke-width="2.5"/>
+          <path d="M58 91C34 78 22 63 13 43c22 5 38 18 47 37m46 24c22-14 32-31 38-52-21 8-35 22-43 43m47 35c-22-12-34-27-43-48 21 7 37 19 46 39M59 174c-22-13-35-27-45-48 22 6 39 18 49 38m87 43c20-12 33-27 42-48-21 7-37 18-46 39" stroke-width="2"/>
+        </g>
       </svg>
     </div>
 
@@ -232,17 +238,20 @@
 
         <!-- 右側原創老宅茶席與麵碗藝術插畫 -->
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm sm:max-w-md bg-paper-card p-6 sm:p-8 rounded-2xl border border-paper-border shadow-lg animate-float-slow">
+          <div class="relative w-full max-w-sm sm:max-w-md bg-paper-card p-6 sm:p-8 rounded-2xl border border-wood-light/40 shadow-lg ring-1 ring-wood-brown/10 animate-float-slow">
             <!-- 四角中式回紋邊框裝飾 -->
             <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-wood-brown/50"></div>
             <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-wood-brown/50"></div>
             <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-wood-brown/50"></div>
             <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-wood-brown/50"></div>
 
-            <!-- 原創 SVG 插畫：騎樓暖簾、青花瓷麵碗、熱氣與繡球花紋 -->
-            <svg viewBox="0 0 360 340" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繡球麵店意象插畫：深綠暖簾與熱騰騰的獅子頭酸白菜湯麵">
+            <!-- 原創 SVG 插畫：騎樓暖簾、山水意象、青花瓷麵碗與熱氣 -->
+            <svg viewBox="0 0 360 340" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繡球麵店意象插畫：月下山水、深綠暖簾與熱騰騰的獅子頭酸白菜湯麵">
               <!-- 背景圓月窗景 -->
               <circle cx="180" cy="165" r="130" fill="#F2ECE1" stroke="#D8CEBE" stroke-width="1.5"/>
+              <!-- 月下遠山與水紋 -->
+              <path d="M74 174 L112 132 L137 156 L169 119 L218 174 Z" fill="#8C9A80" opacity="0.22"/>
+              <path d="M91 181 Q123 174 153 181 T215 181M105 188 Q135 182 166 188 T226 188" stroke="#60785A" stroke-width="1.4" stroke-linecap="round" opacity="0.38"/>
               
               <!-- 頂部三片深墨綠騎樓布簾 (Noren) -->
               <path d="M55 38 H135 V112 C135 116 132 119 128 119 H62 C58 119 55 116 55 112 V38 Z" fill="#1E352F"/>
@@ -290,9 +299,9 @@
               </g>
             </svg>
 
-            <div class="mt-3 pt-3 border-t border-paper-border flex items-center justify-between text-xs text-ink-muted">
+            <div class="mt-3 pt-3 border-t border-paper-border flex items-center justify-between gap-2 text-xs text-ink-muted">
               <span class="font-serif-tc">臺中・西區中興街一〇二號</span>
-              <span class="text-seal-red font-medium">週五至週日限定</span>
+              <span class="text-seal-red font-medium whitespace-nowrap">道法自然・順時而食</span>
             </div>
           </div>
         </div>
@@ -319,6 +328,10 @@
           <p class="text-sm text-ink-muted leading-relaxed text-center lg:text-left">
             「好的高湯與手打丸子需要時間沉澱，順應時令挑揀當季鮮蔬，才能端出不負饕客久候的一餐。」
           </p>
+          <blockquote class="mt-5 border-l-2 border-wood-light pl-4 text-left">
+            <p class="font-serif-tc text-sm text-curtain-green leading-relaxed">「上善若水，水善利萬物而不爭。」</p>
+            <cite class="mt-1 block text-xs text-ink-muted not-italic">《道德經》・以柔養味，順時而食</cite>
+          </blockquote>
         </div>
 
         <!-- 三大品牌核心價值卡片 -->
